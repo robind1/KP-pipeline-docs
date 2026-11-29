@@ -76,9 +76,10 @@ One Observation, LOINC `29576-6` (Bacterial susceptibility panel), with a compon
 | Drug | Predicted resistant when |
 | --- | --- |
 | Ampicillin | always (intrinsic resistance of *K. pneumoniae*) |
-| Amoxicillin-clavulanate | a carbapenemase gene |
+| Amoxicillin-clavulanate | a carbapenemase gene, a plasmid AmpC gene, or *OXA-1* |
 | Piperacillin-tazobactam | a carbapenemase or ESBL gene |
-| Cefotaxime, Ceftazidime, Cefepime | a carbapenemase or ESBL gene |
+| Cefotaxime, Ceftazidime | a carbapenemase, ESBL or plasmid AmpC gene (*DHA*, *CMY*, *MOX*, *FOX*, *ACC*, *ACT*, *MIR*, *LAT*, *BIL*, *CFE*) |
+| Cefepime | a carbapenemase or ESBL gene |
 | Meropenem | a carbapenemase gene, or an ESBL gene together with mutations in both *OmpK35* and *OmpK36*. The *OmpK36* loop-3 insertion (`GD`, `TD`, `p.134_135insGlyAsp`) does not count |
 | Ciprofloxacin | a fluoroquinolone resistance gene (e.g. *qnr*) or a *GyrA* / *ParC* mutation. *aac(6')-Ib-cr* alone does not count |
 | Gentamicin | an aminoglycoside gene active against gentamicin: *aac(3)* genes, *aac(6')-II*, *ant(2'')*, and the 16S rRNA methylases *armA*, *rmtA*–*rmtH*, *npmA*. Any other unknown *aac* / *ant* / *aph* gene also counts, as a precaution |
@@ -86,7 +87,6 @@ One Observation, LOINC `29576-6` (Bacterial susceptibility panel), with a compon
 | Trimethoprim-sulfamethoxazole | a *dfr* (trimethoprim) gene. A *sul* (sulfonamide) gene alone does not count |
 | Colistin | an *mcr* or other colistin resistance gene, or a mutation in *MgrB*, *PhoP*, *PhoQ*, *PmrA*, *PmrB*, *CrrA* or *CrrB* |
 
-AmpC genes do not change the panel; they count towards the [classification](#resistance-classification).
 For an unpolished Nanopore assembly, frameshift, insertion and deletion mutations are left out of
 the panel (see [Sequencing QC Observation](#sequencing-qc-observation)).
 

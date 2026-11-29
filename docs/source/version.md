@@ -2,7 +2,7 @@
 
 ## Pipeline version
 
-**2.0.1**
+**2.0.2**
 
 ## Software
 
@@ -36,6 +36,12 @@
   ([2187931](https://www.cgmlst.org/ncs/schema/2187931/), 2,358 targets), converted with chewBBACA
   `PrepExternalSchema`.
 - **FHIR**: the Genomics Reporting IG package `hl7.fhir.uv.genomics-reporting#3.0.0`.
+
+## What changed in 2.0.2
+
+- **Plasmid AmpC** genes predict resistance to cefotaxime, ceftazidime and amoxicillin-clavulanate.
+- **OXA-1** predicts resistance to amoxicillin-clavulanate.
+- The FHIR genomic step runs again; in 2.0.1 two scripts in `bin/` were not executable.
 
 ## What changed in 2.0.1
 

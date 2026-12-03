@@ -36,13 +36,13 @@ curl -s https://get.nextflow.io | bash
 Run it straight from GitHub:
 
 ```bash
-nextflow run oucru-id/kp-to-fhir-full -r v2.0.2 -profile docker --input samplesheet.csv --outdir results
+nextflow run oucru-id/kp-to-fhir-full -r v2.0.3 -profile docker --input samplesheet.csv --outdir results
 ```
 
 Or clone it and run the local copy:
 
 ```bash
-git clone -b v2.0.2 https://github.com/oucru-id/kp-to-fhir-full.git
+git clone -b v2.0.3 https://github.com/oucru-id/kp-to-fhir-full.git
 cd kp-to-fhir-full
 nextflow run . -profile docker --input samplesheet.csv --outdir results
 ```

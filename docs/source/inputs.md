@@ -14,7 +14,7 @@ KP0003,fasta,,,/data/KP0003.fasta
 ```
 
 ```bash
-nextflow run oucru-id/kp-to-fhir-full -r v2.0.2 -profile docker \
+nextflow run oucru-id/kp-to-fhir-full -r v2.0.3 -profile docker \
   --input samplesheet.csv --outdir results
 ```
 

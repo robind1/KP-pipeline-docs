@@ -1,10 +1,5 @@
 # Known limitations
 
-## No species identification
-
-Every sample is assumed to be *K. pneumoniae*. Kleborate runs without its species module, so the
-output has no species call.
-
 ## Colistin resistance from mutations
 
 Kleborate reports truncations and frameshifts in *MgrB*, *PmrB* and *PhoPQ* as colistin

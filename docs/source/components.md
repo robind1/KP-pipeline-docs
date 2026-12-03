@@ -33,12 +33,6 @@ branch for its platform. All samples run in parallel.
 3. **Assembly**: Flye (`--nano-raw`, `--genome-size`, two polishing iterations).
 4. **Polishing**: medaka with the model given in `--medaka_model`, downloaded on first use. If
    polishing fails, the unpolished Flye assembly is used.
-5. **Assembly QC** (`bin/assembly_qc.py`): the coverage status is `PASS`, `LOW` (below
-   `--min_nanopore_coverage`) or `UNKNOWN`. The QC status is `FAIL` when polishing failed,
-   `WARNING` for low or unknown coverage, otherwise `PASS`. Warnings are carried into the FHIR
-   report. For an unpolished assembly, frameshift, insertion and deletion mutation calls are
-   withheld from the panel and the variant Observations, because base-call errors in unpolished
-   assemblies produce false truncations.
 
 ## FASTA input
 
@@ -49,6 +43,8 @@ branch for its platform. All samples run in parallel.
 **File:** `subworkflows/local/typing.nf`
 
 1. **Kleborate 3** on the assembly, with these modules:
+   - species and assembly statistics (`enterobacterales__species`, `general__contig_stats`), used
+     by the [assembly QC](#assembly-qc);
    - MLST (`klebsiella_pneumo_complex__mlst`);
    - acquired resistance genes and point mutations, the resistance score and the gene and class
      counts (`klebsiella_pneumo_complex__amr`, `__resistance_score`, `__resistance_gene_count`,
@@ -61,6 +57,28 @@ branch for its platform. All samples run in parallel.
 2. **Parsing** (`bin/kp_parse_kleborate.py`): the Kleborate table becomes
    `typing/<id>_typing.json` (MLST, capsule, O locus, virulence, resistance genes and mutations)
    and `typing/<id>_lineage.json`. Kleborate's `Bla_chr` genes are marked intrinsic.
+
+## Assembly QC
+
+**File:** `bin/assembly_qc.py` (`modules/local/assembly_qc.nf`). Runs for every sample after
+typing.
+
+| Check | Applies to | Result |
+| --- | --- | --- |
+| Species (Kleborate) | all | another member of the *K. pneumoniae* species complex, or a weak match: `WARNING`; any other species: `FAIL` |
+| Assembly length | all | outside `--qc_min_genome_size` to `--qc_max_genome_size` (4.9-6.4 Mb): `FAIL` |
+| Contigs | all | more than `--qc_max_contigs` (1,000): `FAIL` |
+| cgMLST call rate | all, with `--cgmlst_schema` | below `--qc_min_cgmlst_call_rate` (90%): `FAIL` |
+| Read coverage | Illumina (bases after fastp), ONT (bases after chopper), divided by `--genome_size` | below `--min_illumina_coverage` or `--min_nanopore_coverage` (30x), or unknown: `WARNING` |
+| medaka polishing | ONT | failed: `FAIL` |
+
+The QC status is `FAIL`, `WARNING` or `PASS`, and every finding is carried into the FHIR report and
+the sample report. The cgMLST check is applied in the FHIR genomic step, because cgMLST runs once
+for the whole run.
+
+For an unpolished Nanopore assembly, frameshift, insertion and deletion mutation calls are withheld
+from the panel and the variant Observations, because base-call errors in unpolished assemblies
+produce false truncations.
 
 ## Plasmid analysis
 
@@ -113,7 +131,7 @@ Builds one bundle per sample, `fhir/genomic/<id>.genomic.fhir.json`, with no pat
 - the predicted susceptibility panel
 - MLST, virulence score, capsule and O antigen Observations
 - the cgMLST profile (with a schema), the plasmid Observations (with the plasmid step) and the
-  sequencing QC Observation (ONT)
+  sequencing QC Observation
 - the DiagnosticReport with the resistance classification, plus Device and Provenance
 
 The content of each resource is on [Outputs](outputs.md).

@@ -9,7 +9,7 @@ results/
 ├── qc/fastqc/              FastQC reports (Illumina)
 ├── qc/fastp/               <id>_fastp.json, <id>_fastp.html (Illumina)
 ├── qc/nanoplot/            <id>_NanoStats.txt, <id>_NanoPlot-report.html, read coverage (ONT)
-├── qc/assembly/            <id>_assembly_qc.json: coverage status and warnings (ONT)
+├── qc/assembly/            <id>_assembly_qc.json: QC status, checks and warnings
 ├── qc/multiqc/             multiqc_report.html
 ├── typing/                 <id>_kleborate_full.txt, <id>_typing.json, <id>_lineage.json
 ├── plasmid/                <id>/ (MOB-suite reports, amr_hits.paf), <id>_plasmid.json, plasmid_sharing.tsv
@@ -126,13 +126,12 @@ so read Illumina results as predictions.
 
 ### Sequencing QC Observation
 
-For ONT samples, code `sequencing-qc`. The value is the QC status:
-- `FAIL`: medaka polishing failed and the unpolished assembly was used;
-- `WARNING`: the read coverage is low or could not be estimated;
-- `PASS`: neither.
+For every sample, code `sequencing-qc`. The value is the QC status, `PASS`, `WARNING` or `FAIL`
+(see [Assembly QC](components.md#assembly-qc)).
 
-Components: platform, estimated and minimum read coverage, coverage status (`PASS`, `LOW` or
-`UNKNOWN`), polishing (tool, result and model), and each quality warning. With a warning, the
+Components: platform; estimated and minimum read coverage and the coverage status (`PASS`, `LOW`,
+`UNKNOWN`, or `NOT APPLICABLE` for FASTA input); polishing (tool, result and model); assembly length,
+contigs and N50; the Kleborate species and match; and each quality warning. With a warning, the
 interpretation is `A` (abnormal), and the DiagnosticReport conclusion says to interpret the results
 with caution.
 

@@ -44,6 +44,18 @@ on Nextflow 25.04, 25.10 and 26.04 alike. Switches accept `--plasmid_analysis`,
 | `medaka_batch_size` | `20` | medaka inference batch size. |
 | `min_nanopore_coverage` | `30` | Warn, and flag the FHIR report, below this Nanopore read coverage. |
 
+### Assembly QC
+
+See [Assembly QC](components.md#assembly-qc).
+
+| Parameter | Default | Description |
+| --- | --- | --- |
+| `min_illumina_coverage` | `30` | Warn below this Illumina read coverage (bases after fastp divided by `--genome_size`). |
+| `qc_min_genome_size` | `4.9m` | Fail an assembly shorter than this. |
+| `qc_max_genome_size` | `6.4m` | Fail an assembly longer than this (possible contamination or mixed culture). |
+| `qc_max_contigs` | `1000` | Fail an assembly with more contigs than this. |
+| `qc_min_cgmlst_call_rate` | `90` | Fail a sample whose cgMLST call rate (%) is below this; used only with `--cgmlst_schema`. |
+
 ### Plasmid analysis
 
 | Parameter | Default | Description |
